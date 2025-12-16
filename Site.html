@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SE Portfolio: Learning from Engineering Failures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a14;
+      --card: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0a0a14, #000000);
+      color: var(--text);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    section#artifacts {
+    min-height: 100vh; 
+}
+
+
+section#conclusion {
+    min-height: 50vh;
+}
+    header {
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      background: linear-gradient(135deg, #0a0a14 40%, #1e1b4b);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    header h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient 8s ease infinite;
+    }
+    @keyframes gradient {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
+    header p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 60px;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+    }
+    .nav-dots {
+      position: fixed;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 1000;
+    }
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    section {
+      padding: 120px 5%;
+      scroll-margin-top: 50px;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 80px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    h2::before {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 50px;
+      margin-bottom: 100px;
+    }
+    .artifact {
+      background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: visible; 
+      display: flex;
+      flex-direction: column;
+    }
+    .artifact::before {
+      
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .artifact:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 60px 120px rgba(56,189,248,0.25);
+      border-color: rgba(56,189,248,0.3);
+    }
+    .artifact.danger::before { background: linear-gradient(90deg, var(--danger), transparent); }
+    .artifact.warning::before { background: linear-gradient(90deg, var(--warning), transparent); }
+    .artifact.success::before { background: linear-gradient(90deg, var(--success), transparent); }
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.15);
+      color: var(--accent);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .tag.lg1 { background: rgba(56,189,248,0.2); }
+    .tag.lg2 { background: rgba(251,191,36,0.2); color: var(--warning); }
+    .tag.lg3 { background: rgba(52,211,153,0.2); color: var(--success); }
+    .tag.lg4 { background: rgba(168,85,247,0.2); color: #a855f7; }
+    .tag.lg5 { background: rgba(239,68,68,0.2); color: #ef4444; }
+    h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .artifact-summary {
+      color: var(--muted);
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+    .key-points {
+      padding-left: 0;
+      margin-bottom: 30px;
+    }
+    .key-points li {
+      margin-bottom: 12px;
+      padding-left: 28px;
+      position: relative;
+      color: var(--text);
+    }
+    .key-points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .reflection-box {
+      background: rgba(0,0,0,0.3);
+      border-left: 4px solid var(--accent);
+      padding: 25px;
+      border-radius: 0 12px 12px 0;
+      margin-top: auto; /* Push to bottom */
+      font-style: italic;
+    }
+    .reflection-box p {
+      margin: 0;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 30px 0;
+    }
+    .metric {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 0; /* Prevent overflow */
+    }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    .metric-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    
+    /* Responsive and non-clipping */
+    .table-container {
+      width: 100%;
+      margin: 25px 0;
+      overflow-x: auto; /* Horizontal scroll on mobile */
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px; /* Minimum width before scrolling */
+    }
+    
+    .comparison-table th {
+      background: rgba(56,189,248,0.2);
+      padding: 18px 15px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    
+    .comparison-table td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: top;
+    }
+    
+    /* Responsive table columns */
+    .comparison-table th:nth-child(1),
+    .comparison-table td:nth-child(1) {
+      min-width: 120px;
+    }
+    
+    .comparison-table th:nth-child(2),
+    .comparison-table td:nth-child(2),
+    .comparison-table th:nth-child(3),
+    .comparison-table td:nth-child(3) {
+      min-width: 200px;
+    }
+    
+    footer {
+      padding: 80px 5%;
+      background: linear-gradient(to top, #020617, transparent);
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+      }
+      .comparison-table {
+        min-width: 550px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      section { 
+        padding: 80px 5%; 
+      }
+      header { 
+        padding: 0 5%; 
+        min-height: 50vh;
+      }
+      .grid { 
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      h2 { 
+        font-size: 2rem; 
+        margin-bottom: 60px;
+      }
+      h3 {
+        font-size: 1.6rem;
+      }
+      .artifact {
+        padding: 30px;
+      }
+      .metric-value {
+        font-size: 1.8rem;
+      }
+      .nav-dots {
+        display: none; /* Hide on mobile for cleaner UI */
+      }
+      
+      /* Stack metrics vertically on very small screens */
+      @media (max-width: 480px) {
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+        .comparison-table {
+          min-width: 500px;
+        }
+        .comparison-table th,
+        .comparison-table td {
+          padding: 12px 10px;
+          font-size: 0.9rem;
+        }
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      .artifact {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+      .table-container {
+        overflow: visible;
+      }
+      .comparison-table {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<header id="hero">
+  <div>
+    <h1>Portfolio: Learning from failures</h1>
+    
+</header>
+
+<section id="artifacts">
+  <h2> Artifacts</h2>
+  
+  <div class="grid">
+    
+    
+    <div class="artifact danger">
+      <div class="tag-container">
+        <span class="tag lg1">LG1: CS vs SE</span>
+        <span class="tag lg2">LG2: Project Challenges</span>
+      </div>
+      <h3>Boeing 737 MAX MCAS</h3>
+      <p class="artifact-summary">This artifact compares CS and SE principles through Boeing 737 MAX MCAS incident and shows how a technical approach with insufficient engineering processes contributed to safety-critical failures. </p>
+      
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>CS Approach</th>
+              <th>SE Approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Goal</strong></td>
+              <td>Solve technical/algorithmic problem</td>
+              <td>Deliver safe, maintainable system across lifecycle</td>
+            </tr>
+            <tr>
+              <td><strong>Testing</strong></td>
+              <td>Unit/algorithm correctness</td>
+              <td>Integration, system & scenario testing</td>
+            </tr>
+            <tr>
+              <td><strong>Architecture</strong></td>
+              <td>Functional correctness</td>
+              <td>Redundancy & fail-safe modes</td>
+            </tr>
+            <tr>
+              <td><strong>Documentation</strong></td>
+              <td>Optional for demos</td>
+              <td>Traceable for certification</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <ul class="key-points">
+        <li>MCAS implemented as a "software tweak" rather than a safety-critical system component</li>
+        <li>Single point of failure: reliance on one angle-of-attack sensor</li>
+        <li>Inadequate pilot training and documentation due to certification gaps</li>
+        <li>Stakeholder needs (pilots, regulators) insufficiently considered</li>
+      </ul>
+      
+      <div class="reflection-box">
+        <p><strong>Reflection:</strong> This case demonstrates why SE must be treated as a disciplined field. While MCAS worked technically, incomplete requirements, testing, and certification created operational safety risks. Considering system-level processes, multiple stakeholders, and iterative validation is essential for safe software delivery. After reviewing this case, I feel that I have a better understanding of the importance of SE practices in safety-critical projects. </p>
+      </div>
+    </div>
+    
+    
+    <div class="artifact danger">
+      <div class="tag-container">
+        <span class="tag lg3">LG3: SDLC & Dependencies</span>
+      </div>
+      <h3>Therac-25</h3>
+      <p class="artifact-summary">This artifact shows how the Therac-25 radiation therapy machine caused patient overdoes. The problem happened because software, hardware and operator interactions weren’t carefully managed. Code might have worked, but missing interlocks, race conditions and poor testing created dangerous conditions. </p>
+      
+      
+      
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Function</th>
+              <th>Failure Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Operator Console</strong></td>
+              <td>Enter settings</td>
+              <td>Wrong inputs → unsafe doses</td>
+            </tr>
+            <tr>
+              <td><strong>Control Software</strong></td>
+              <td>Calculate dose</td>
+              <td>Race conditions → overdoses</td>
+            </tr>
+            <tr>
+              <td><strong>Safety Interlocks</strong></td>
+              <td>Hardware backup</td>
+              <td>Disabled by software</td>
+            </tr>
+            <tr>
+              <td><strong>Sensors</strong></td>
+              <td>Measure beam</td>
+              <td>Single point failure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="reflection-box">
+        <p><strong>Reflection:</strong> Making this diagram helped me to visualize how the software can work correctly but still fail if processes and dependencies are ignored. </p>
+      </div>
+    </div>
+    
+    
+    <div class="artifact warning">
+      <div class="tag-container">
+        <span class="tag lg4">LG4: Methodologies & Quality</span>
+      </div>
+      <h3>Volkswagen Emissions</h3>
+      <p class="artifact-summary">This artifact looks at how Volkswagen's software was designed to cheat emissions test. I focus on how the choice of development method and use of quality check could have affected the outcome. This incident shows what can happen when risk management, testing, and documentation are ignored. </p>
+      
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Methodology</th>
+              <th>Likely Detection</th>
+              <th>Quality Control Mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Waterfall</strong></td>
+              <td>Late-stage audits only</td>
+              <td>Phase-gate reviews</td>
+            </tr>
+            <tr>
+              <td><strong>Agile</strong></td>
+              <td>Early in iterations</td>
+              <td>Continuous testing & reviews</td>
+            </tr>
+            <tr>
+              <td><strong>Spiral</strong></td>
+              <td>First risk assessment</td>
+              <td>Risk-driven validation cycles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Impact</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Undocumented cheat logic</strong></td>
+              <td>High</td>
+              <td>Code reviews, traceability</td>
+            </tr>
+            <tr>
+              <td><strong>Regulatory detection</strong></td>
+              <td>High</td>
+              <td>Independent audits</td>
+            </tr>
+            <tr>
+              <td><strong>Stakeholder conflict</strong></td>
+              <td>Medium</td>
+              <td>Transparent reporting</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="reflection-box">
+        <p><strong>Reflection:</strong> The 2013 Target data breach occurred because a vendor had network access with weak controls. This artifact uses the incident to map the organization’s existing processes, identify weaknesses, and propose improvements. It also reflects my personal processes and how tracking my own tasks and performance could help improve overall organizational process maturity.  </p>
+      </div>
+    </div>
+    
+    
+    <div class="artifact success">
+      <div class="tag-container">
+        <span class="tag lg5">LG5: Process Improvement</span>
+      </div>
+      <h3>Target Breach</h3>
+      <p class="artifact-summary">Process improvement proposal linking organizational security maturity to individual performance metrics and personal discipline.</p>
+      
+     
+      
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Process Gap</th>
+              <th>Impact</th>
+              <th>Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vendor Access</strong></td>
+              <td>No scheduled reviews</td>
+              <td>Regular audits with tracking</td>
+            </tr>
+            <tr>
+              <td><strong>Patch Management</strong></td>
+              <td>Inconsistent updates</td>
+              <td>Centralized automation</td>
+            </tr>
+            <tr>
+              <td><strong>Staff Training</strong></td>
+              <td>Limited awareness</td>
+              <td>Mandatory programs</td>
+            </tr>
+            <tr>
+              <td><strong>Policy Enforcement</strong></td>
+              <td>Weak auditing</td>
+              <td>Documented compliance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="reflection-box">
+        <p><strong>Reflection:</strong>Analysing this incident taught me that strong personal processes strengthen organizational processes. By keeping track of tasks, measuring outcomes, and documenting performance, I can help ensure that organizational improvements are effective and sustained. This shows how personal discipline and organizational process maturity are connected and how systematically tracking performance supports LG5. </p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+
+<footer>
+  <p>Software Engineering Portfolio · Jesse Puustinen</p>
+  
+</footer>
+
+<script>
+  
+  const sections = document.querySelectorAll('section, header');
+const dots = document.querySelectorAll('.nav-dot');
+
+
+
+
+document.getElementById('hero').removeAttribute('id'); 
+const headerDiv = document.querySelector('header > div');
+headerDiv.id = 'hero'; 
+
+observer.observe(document.getElementById('hero'));
+observer.observe(document.getElementById('artifacts'));
+observer.observe(document.getElementById('conclusion'));
+
+// Update click handlers
+dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        const sectionId = dot.dataset.section;
+        const target = document.getElementById(sectionId);
+        if (target) {
+            target.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start' // Align to top
+            });
+        }
+    });
+});
+  
+  
+  const artifactObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.artifact').forEach(artifact => {
+    artifact.style.opacity = '0';
+    artifact.style.transform = 'translateY(30px)';
+    artifact.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    artifactObserver.observe(artifact);
+  });
+</script>
+
+</body>
+</html>
